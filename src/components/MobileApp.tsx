@@ -9,17 +9,20 @@ interface MobileAppProps {
 
 export function MobileApp({ demoStep, onAcceptCall }: MobileAppProps) {
   return (
-    <div className="relative mx-auto" style={{ width: '420px' }}>
+    <div className="relative mx-auto w-full max-w-[420px]">
       {/* Mobile Frame */}
-      <div className="relative bg-white rounded-[40px] shadow-2xl overflow-hidden" style={{
-        height: '800px',
-        border: '12px solid #1a1a1a'
+      <div className="relative bg-white rounded-[40px] shadow-2xl overflow-hidden w-full" style={{
+        height: 'clamp(600px, 80vh, 800px)',
+        border: 'clamp(8px, 1.5vw, 12px) solid #1a1a1a'
       }}>
         {/* Status Bar */}
-        <div className="bg-white h-8 flex items-center justify-between px-8 text-xs">
+        <div className="bg-white flex items-center justify-between px-4 md:px-8" style={{
+          height: 'clamp(24px, 4vh, 32px)',
+          fontSize: 'clamp(10px, 1.5vw, 12px)'
+        }}>
           <span>9:41</span>
           <div className="flex gap-1">
-            <div className="w-4 h-3 border border-black rounded-sm"></div>
+            <div className="w-3 h-2 md:w-4 md:h-3 border border-black rounded-sm"></div>
           </div>
         </div>
 
@@ -44,18 +47,27 @@ function IdleScreen() {
       exit={{ opacity: 0 }}
       className="h-full flex flex-col items-center justify-center p-6"
     >
-      <div className="text-center">
-        <Shield className="w-32 h-32 mx-auto mb-8 text-blue-600" />
-        <h2 className="text-3xl mb-5" style={{ fontFamily: 'Poppins, sans-serif', fontWeight: '700' }}>
+      <div className="text-center px-4">
+        <Shield className="mx-auto mb-6 md:mb-8 text-blue-600" style={{
+          width: 'clamp(80px, 15vw, 128px)',
+          height: 'clamp(80px, 15vw, 128px)'
+        }} />
+        <h2 className="mb-4 md:mb-5" style={{ 
+          fontFamily: 'Poppins, sans-serif', 
+          fontWeight: '700',
+          fontSize: 'clamp(24px, 4vw, 30px)'
+        }}>
           Fair Dinkum
         </h2>
-        <p className="text-gray-600 text-lg mb-10">AI-Powered Fraud Protection</p>
-        <div className="bg-white rounded-2xl p-8 shadow-lg">
-          <div className="flex items-center justify-between mb-5">
-            <span className="text-gray-700 text-lg">Protection Status</span>
-            <span className="text-green-600 text-lg">Active</span>
+        <p className="text-gray-600 mb-8 md:mb-10" style={{
+          fontSize: 'clamp(16px, 2.5vw, 18px)'
+        }}>AI-Powered Fraud Protection</p>
+        <div className="bg-white rounded-2xl p-5 md:p-8 shadow-lg">
+          <div className="flex items-center justify-between mb-4 md:mb-5">
+            <span className="text-gray-700" style={{ fontSize: 'clamp(15px, 2.5vw, 18px)' }}>Protection Status</span>
+            <span className="text-green-600" style={{ fontSize: 'clamp(15px, 2.5vw, 18px)' }}>Active</span>
           </div>
-          <div className="text-base text-gray-500">
+          <div className="text-gray-500" style={{ fontSize: 'clamp(14px, 2vw, 16px)' }}>
             Calls Blocked Today: 3
           </div>
         </div>
@@ -71,7 +83,7 @@ function IncomingCallScreen({ onAccept }: { onAccept: () => void }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
       transition={{ duration: 0.6 }}
-      className="h-full flex flex-col items-center justify-between p-8 relative overflow-hidden"
+      className="h-full flex flex-col items-center justify-between p-4 md:p-8 relative overflow-hidden"
       style={{ background: 'linear-gradient(135deg, #0064B7 0%, #002147 100%)' }}
     >
       {/* Animated Wave Background */}
@@ -91,28 +103,45 @@ function IncomingCallScreen({ onAccept }: { onAccept: () => void }) {
       />
 
       <div className="flex-1 flex flex-col items-center justify-center relative z-10">
-        <div className="w-32 h-32 bg-white rounded-full flex items-center justify-center mb-6 shadow-2xl">
-          <Phone className="w-16 h-16 text-blue-600" />
+        <div className="bg-white rounded-full flex items-center justify-center mb-4 md:mb-6 shadow-2xl" style={{
+          width: 'clamp(100px, 20vw, 128px)',
+          height: 'clamp(100px, 20vw, 128px)'
+        }}>
+          <Phone className="text-blue-600" style={{
+            width: 'clamp(50px, 10vw, 64px)',
+            height: 'clamp(50px, 10vw, 64px)'
+          }} />
         </div>
 
-        <h3 className="text-white text-2xl mb-3" style={{ fontFamily: 'Poppins, sans-serif', fontWeight: '600' }}>
+        <h3 className="text-white mb-2 md:mb-3" style={{ 
+          fontFamily: 'Poppins, sans-serif', 
+          fontWeight: '600',
+          fontSize: 'clamp(18px, 3vw, 24px)'
+        }}>
           Incoming Call
         </h3>
-        <p className="text-white text-4xl mb-3">+61 491 234 567</p>
-        <p className="text-blue-200 text-xl mb-8">Unknown Caller</p>
+        <p className="text-white mb-2 md:mb-3" style={{ fontSize: 'clamp(28px, 5vw, 40px)' }}>+61 491 234 567</p>
+        <p className="text-blue-200 mb-6 md:mb-8" style={{ fontSize: 'clamp(16px, 2.5vw, 20px)' }}>Unknown Caller</p>
 
         {/* AI Scanning Indicator */}
         <motion.div
-          className="bg-white/20 backdrop-blur-md rounded-2xl px-8 py-5 flex items-center gap-4 mb-6"
+          className="bg-white/20 backdrop-blur-md rounded-2xl px-4 md:px-8 py-3 md:py-5 flex items-center gap-3 md:gap-4 mb-4 md:mb-6"
           animate={{ opacity: [0.7, 1, 0.7] }}
           transition={{ duration: 2, repeat: Infinity }}
         >
           <motion.div
-            className="w-6 h-6 border-3 border-white border-t-transparent rounded-full"
+            className="border-3 border-white border-t-transparent rounded-full flex-shrink-0"
+            style={{
+              width: 'clamp(20px, 4vw, 24px)',
+              height: 'clamp(20px, 4vw, 24px)'
+            }}
             animate={{ rotate: 360 }}
             transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
           />
-          <span className="text-white text-base" style={{ fontFamily: 'Inter, sans-serif' }}>AI Defence scanning in progress…</span>
+          <span className="text-white" style={{ 
+            fontFamily: 'Inter, sans-serif',
+            fontSize: 'clamp(13px, 2.2vw, 16px)'
+          }}>AI Defence scanning in progress…</span>
         </motion.div>
 
         {/* Risk Warning */}
@@ -120,45 +149,65 @@ function IncomingCallScreen({ onAccept }: { onAccept: () => void }) {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 7 }}
-          className="bg-red-500/30 backdrop-blur-md border-2 border-red-400 rounded-2xl px-8 py-5"
+          className="bg-red-500/30 backdrop-blur-md border-2 border-red-400 rounded-2xl px-4 md:px-8 py-3 md:py-5"
         >
-          <div className="flex items-start gap-4">
-            <AlertTriangle className="w-8 h-8 text-red-300 flex-shrink-0 mt-1" />
+          <div className="flex items-start gap-3 md:gap-4">
+            <AlertTriangle className="text-red-300 flex-shrink-0 mt-1" style={{
+              width: 'clamp(24px, 4vw, 32px)',
+              height: 'clamp(24px, 4vw, 32px)'
+            }} />
             <div>
-              <p className="text-white text-lg mb-2" style={{ fontFamily: 'Poppins, sans-serif', fontWeight: '600' }}>
+              <p className="text-white mb-1 md:mb-2" style={{ 
+                fontFamily: 'Poppins, sans-serif', 
+                fontWeight: '600',
+                fontSize: 'clamp(15px, 2.5vw, 18px)'
+              }}>
                 ⚠️ Network Risk Score: 72
               </p>
-              <p className="text-red-200 text-base">Pick this call with caution</p>
+              <p className="text-red-200" style={{ fontSize: 'clamp(13px, 2vw, 16px)' }}>Pick this call with caution</p>
             </div>
           </div>
         </motion.div>
       </div>
 
       {/* Action Buttons */}
-      <div className="flex gap-6 w-full relative z-10">
+      <div className="flex gap-4 md:gap-6 w-full relative z-10">
         <button
-          className="flex-1 bg-red-500 hover:bg-red-600 text-white rounded-full py-7 flex items-center justify-center gap-3 shadow-lg transition-all text-lg"
-          style={{ fontFamily: 'Poppins, sans-serif', fontWeight: '600' }}
+          className="flex-1 bg-red-500 hover:bg-red-600 text-white rounded-full flex items-center justify-center gap-2 md:gap-3 shadow-lg transition-all"
+          style={{ 
+            fontFamily: 'Poppins, sans-serif', 
+            fontWeight: '600',
+            padding: 'clamp(16px, 3vw, 28px) clamp(12px, 2vw, 20px)',
+            fontSize: 'clamp(14px, 2.5vw, 18px)'
+          }}
         >
-          <PhoneOff className="w-7 h-7" />
+          <PhoneOff style={{
+            width: 'clamp(20px, 3.5vw, 28px)',
+            height: 'clamp(20px, 3.5vw, 28px)'
+          }} />
           Reject
         </button>
         <button
           onClick={onAccept}
-          className="flex-1 text-white rounded-full py-7 flex items-center justify-center gap-3 shadow-lg transition-all text-lg"
+          className="flex-1 text-white rounded-full flex items-center justify-center gap-2 md:gap-3 shadow-lg transition-all"
           style={{
             background: 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)',
             fontFamily: 'Poppins, sans-serif',
-            fontWeight: '600'
+            fontWeight: '600',
+            padding: 'clamp(16px, 3vw, 28px) clamp(12px, 2vw, 20px)',
+            fontSize: 'clamp(14px, 2.5vw, 18px)'
           }}
         >
-          <Phone className="w-7 h-7" />
+          <Phone style={{
+            width: 'clamp(20px, 3.5vw, 28px)',
+            height: 'clamp(20px, 3.5vw, 28px)'
+          }} />
           Accept
         </button>
       </div>
 
       {/* Branding */}
-      <p className="text-white/50 text-sm mt-5 relative z-10">Powered by Fair Dinkum</p>
+      <p className="text-white/50 mt-3 md:mt-5 relative z-10" style={{ fontSize: 'clamp(11px, 2vw, 14px)' }}>Powered by Fair Dinkum</p>
     </motion.div>
   );
 }
@@ -169,32 +218,45 @@ function CallInProgress() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="h-full flex flex-col p-6"
+      className="h-full flex flex-col p-4 md:p-6"
       style={{ background: 'linear-gradient(135deg, #0064B7 0%, #002147 100%)' }}
     >
       {/* Timer */}
-      <div className="text-center text-white mb-8 pt-4">
-        <Clock className="w-8 h-8 mx-auto mb-3" />
-        <div className="text-3xl" style={{ fontFamily: 'Poppins, sans-serif', fontWeight: '600' }}>
+      <div className="text-center text-white mb-6 md:mb-8 pt-2 md:pt-4">
+        <Clock className="mx-auto mb-2 md:mb-3" style={{
+          width: 'clamp(24px, 4vw, 32px)',
+          height: 'clamp(24px, 4vw, 32px)'
+        }} />
+        <div style={{ 
+          fontFamily: 'Poppins, sans-serif', 
+          fontWeight: '600',
+          fontSize: 'clamp(24px, 4vw, 30px)'
+        }}>
           00:01:45
         </div>
       </div>
 
       {/* Risk Cards */}
-      <div className="space-y-5 mb-6">
+      <div className="space-y-3 md:space-y-5 mb-4 md:mb-6">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 1.5 }}
-          className="bg-white rounded-2xl p-6 shadow-lg"
+          className="bg-white rounded-2xl p-4 md:p-6 shadow-lg"
         >
-          <div className="flex items-center justify-between mb-4">
-            <span className="text-gray-700 text-lg" style={{ fontFamily: 'Poppins, sans-serif', fontWeight: '600' }}>
+          <div className="flex items-center justify-between mb-3 md:mb-4">
+            <span className="text-gray-700" style={{ 
+              fontFamily: 'Poppins, sans-serif', 
+              fontWeight: '600',
+              fontSize: 'clamp(14px, 2.5vw, 18px)'
+            }}>
               Network Intel Check
             </span>
-            <span className="text-red-600 text-lg">Risk Score: -72</span>
+            <span className="text-red-600" style={{ fontSize: 'clamp(14px, 2.5vw, 18px)' }}>Risk Score: -72</span>
           </div>
-          <div className="w-full h-4 bg-gray-200 rounded-full overflow-hidden">
+          <div className="w-full bg-gray-200 rounded-full overflow-hidden" style={{
+            height: 'clamp(12px, 2vw, 16px)'
+          }}>
             <motion.div
               className="h-full bg-gradient-to-r from-red-500 to-red-600"
               initial={{ width: 0 }}
@@ -208,15 +270,21 @@ function CallInProgress() {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 2.5 }}
-          className="bg-white rounded-2xl p-6 shadow-lg"
+          className="bg-white rounded-2xl p-4 md:p-6 shadow-lg"
         >
-          <div className="flex items-center justify-between mb-4">
-            <span className="text-gray-700 text-lg" style={{ fontFamily: 'Poppins, sans-serif', fontWeight: '600' }}>
+          <div className="flex items-center justify-between mb-3 md:mb-4">
+            <span className="text-gray-700" style={{ 
+              fontFamily: 'Poppins, sans-serif', 
+              fontWeight: '600',
+              fontSize: 'clamp(14px, 2.5vw, 18px)'
+            }}>
               Deepfake Check
             </span>
-            <span className="text-orange-600 text-lg">Risk Score: -64</span>
+            <span className="text-orange-600" style={{ fontSize: 'clamp(14px, 2.5vw, 18px)' }}>Risk Score: -64</span>
           </div>
-          <div className="w-full h-4 bg-gray-200 rounded-full overflow-hidden">
+          <div className="w-full bg-gray-200 rounded-full overflow-hidden" style={{
+            height: 'clamp(12px, 2vw, 16px)'
+          }}>
             <motion.div
               className="h-full bg-gradient-to-r from-orange-500 to-orange-600"
               initial={{ width: 0 }}
@@ -232,15 +300,22 @@ function CallInProgress() {
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 6.5 }}
-        className="bg-red-500/20 backdrop-blur-md border-2 border-red-400 rounded-2xl p-6 mb-6"
+        className="bg-red-500/20 backdrop-blur-md border-2 border-red-400 rounded-2xl p-4 md:p-6 mb-4 md:mb-6"
       >
-        <div className="flex items-start gap-4">
-          <AlertTriangle className="w-8 h-8 text-red-300 flex-shrink-0 mt-1" />
+        <div className="flex items-start gap-3 md:gap-4">
+          <AlertTriangle className="text-red-300 flex-shrink-0 mt-1" style={{
+            width: 'clamp(24px, 4vw, 32px)',
+            height: 'clamp(24px, 4vw, 32px)'
+          }} />
           <div>
-            <p className="text-white text-lg mb-2" style={{ fontFamily: 'Poppins, sans-serif', fontWeight: '600' }}>
+            <p className="text-white mb-1 md:mb-2" style={{ 
+              fontFamily: 'Poppins, sans-serif', 
+              fontWeight: '600',
+              fontSize: 'clamp(15px, 2.5vw, 18px)'
+            }}>
               ⚠️ Synthetic Voice Detected
             </p>
-            <p className="text-red-200 text-base">Confidence: 92%</p>
+            <p className="text-red-200" style={{ fontSize: 'clamp(13px, 2vw, 16px)' }}>Confidence: 92%</p>
           </div>
         </div>
       </motion.div>
@@ -250,14 +325,19 @@ function CallInProgress() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1, scale: [1, 1.05, 1] }}
         transition={{ delay: 7.5, scale: { duration: 1, repeat: Infinity } }}
-        className="w-full bg-red-600 text-white rounded-full py-6 flex items-center justify-center gap-3 shadow-lg text-lg"
+        className="w-full bg-red-600 text-white rounded-full flex items-center justify-center gap-2 md:gap-3 shadow-lg"
         style={{
           fontFamily: 'Poppins, sans-serif',
           fontWeight: '600',
-          boxShadow: '0 0 30px rgba(239, 68, 68, 0.6)'
+          boxShadow: '0 0 30px rgba(239, 68, 68, 0.6)',
+          padding: 'clamp(16px, 3vw, 24px)',
+          fontSize: 'clamp(14px, 2.5vw, 18px)'
         }}
       >
-        <PhoneOff className="w-7 h-7" />
+        <PhoneOff style={{
+          width: 'clamp(20px, 3.5vw, 28px)',
+          height: 'clamp(20px, 3.5vw, 28px)'
+        }} />
         Auto Disconnecting & Report
       </motion.button>
 
@@ -266,12 +346,12 @@ function CallInProgress() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 8.5 }}
-        className="mt-6 bg-white rounded-2xl p-5 shadow-lg border-l-4 border-red-500"
+        className="mt-4 md:mt-6 bg-white rounded-2xl p-4 md:p-5 shadow-lg border-l-4 border-red-500"
       >
-        <p className="text-gray-800 text-base mb-2">
+        <p className="text-gray-800 mb-1 md:mb-2" style={{ fontSize: 'clamp(13px, 2vw, 16px)' }}>
           ⚠️ Synthetic voice detected. Fraud prevented successfully.
         </p>
-        <p className="text-gray-400 text-sm">2:17 PM</p>
+        <p className="text-gray-400" style={{ fontSize: 'clamp(11px, 1.8vw, 14px)' }}>2:17 PM</p>
       </motion.div>
 
       {/* Call Logs Preview */}
@@ -281,12 +361,15 @@ function CallInProgress() {
         transition={{ delay: 9.5 }}
         className="mt-auto"
       >
-        <div className="bg-white/10 backdrop-blur-md rounded-2xl p-5">
-          <div className="flex items-center justify-between mb-4">
-            <span className="text-white text-base">Recent Activity</span>
-            <Search className="w-5 h-5 text-white/70" />
+        <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 md:p-5">
+          <div className="flex items-center justify-between mb-3 md:mb-4">
+            <span className="text-white" style={{ fontSize: 'clamp(13px, 2vw, 16px)' }}>Recent Activity</span>
+            <Search style={{
+              width: 'clamp(16px, 3vw, 20px)',
+              height: 'clamp(16px, 3vw, 20px)'
+            }} className="text-white/70" />
           </div>
-          <div className="space-y-3 text-sm">
+          <div className="space-y-2 md:space-y-3" style={{ fontSize: 'clamp(12px, 1.8vw, 14px)' }}>
             <div className="flex items-center justify-between text-red-300">
               <span>+61 491 234 567</span>
               <span>Blocked</span>

@@ -16,43 +16,58 @@ export function BackendDashboard({ demoStep, onStartDemo, onReset }: BackendDash
         {demoStep === 0 && (
           <Button
             onClick={onStartDemo}
-            className="text-white px-8 py-6 rounded-xl shadow-lg"
+            className="text-white rounded-xl shadow-lg"
             style={{
               background: 'linear-gradient(135deg, #0064B7 0%, #742C9F 100%)',
               fontFamily: 'Poppins, sans-serif',
-              fontSize: '18px'
+              fontSize: 'clamp(14px, 2.5vw, 18px)',
+              padding: 'clamp(16px, 3vw, 24px) clamp(24px, 4vw, 32px)'
             }}
           >
-            <PlayCircle className="w-6 h-6 mr-2" />
+            <PlayCircle style={{
+              width: 'clamp(20px, 3.5vw, 24px)',
+              height: 'clamp(20px, 3.5vw, 24px)',
+              marginRight: '8px'
+            }} />
             Start Call Simulation
           </Button>
         )}
         {demoStep > 0 && (
           <Button
             onClick={onReset}
-            className="text-white px-6 py-4 rounded-xl"
+            className="text-white rounded-xl"
             style={{
               background: 'rgba(255,255,255,0.1)',
-              fontFamily: 'Poppins, sans-serif'
+              fontFamily: 'Poppins, sans-serif',
+              fontSize: 'clamp(13px, 2vw, 16px)',
+              padding: 'clamp(12px, 2vw, 16px) clamp(16px, 3vw, 24px)'
             }}
           >
-            <RotateCcw className="w-5 h-5 mr-2" />
+            <RotateCcw style={{
+              width: 'clamp(16px, 3vw, 20px)',
+              height: 'clamp(16px, 3vw, 20px)',
+              marginRight: '6px'
+            }} />
             Reset Demo
           </Button>
         )}
       </div>
 
       {/* Network Intelligence Check */}
-      <div className="rounded-3xl p-8 shadow-2xl" style={{
+      <div className="rounded-3xl p-4 md:p-8 shadow-2xl" style={{
         background: 'linear-gradient(135deg, rgba(0, 100, 183, 0.15) 0%, rgba(116, 44, 159, 0.15) 100%)',
         backdropFilter: 'blur(10px)',
         border: '1px solid rgba(255,255,255,0.1)'
       }}>
-        <h3 className="text-white text-2xl mb-8" style={{ fontFamily: 'Poppins, sans-serif', fontWeight: '700' }}>
+        <h3 className="text-white mb-6 md:mb-8" style={{ 
+          fontFamily: 'Poppins, sans-serif', 
+          fontWeight: '700',
+          fontSize: 'clamp(18px, 3vw, 24px)'
+        }}>
           Network Intelligence Check — Powered by CAMARA APIs
         </h3>
 
-        <div className="grid grid-cols-5 gap-4 mb-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 md:gap-4 mb-6">
           <CAMARACard
             title="Device Status"
             status="Verified"
@@ -103,14 +118,19 @@ export function BackendDashboard({ demoStep, onStartDemo, onReset }: BackendDash
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 5.5 }}
             >
-              <div className="bg-black/30 rounded-2xl p-6 backdrop-blur-sm">
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-white text-lg" style={{ fontFamily: 'Inter, sans-serif' }}>
+              <div className="bg-black/30 rounded-2xl p-4 md:p-6 backdrop-blur-sm">
+                <div className="flex items-center justify-between mb-3 md:mb-4">
+                  <span className="text-white" style={{ 
+                    fontFamily: 'Inter, sans-serif',
+                    fontSize: 'clamp(14px, 2.5vw, 18px)'
+                  }}>
                     Network Trust Score
                   </span>
-                  <span className="text-red-400 text-lg">72 – High Risk</span>
+                  <span className="text-red-400" style={{ fontSize: 'clamp(14px, 2.5vw, 18px)' }}>72 – High Risk</span>
                 </div>
-                <div className="w-full h-5 bg-gray-700 rounded-full overflow-hidden">
+                <div className="w-full bg-gray-700 rounded-full overflow-hidden" style={{
+                  height: 'clamp(16px, 2.5vw, 20px)'
+                }}>
                   <motion.div
                     className="h-full"
                     style={{
@@ -142,24 +162,30 @@ export function BackendDashboard({ demoStep, onStartDemo, onReset }: BackendDash
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="rounded-3xl p-8 shadow-2xl"
+            className="rounded-3xl p-4 md:p-8 shadow-2xl"
             style={{
               background: 'linear-gradient(135deg, rgba(116, 44, 159, 0.15) 0%, rgba(0, 200, 215, 0.15) 100%)',
               backdropFilter: 'blur(10px)',
               border: '1px solid rgba(255,255,255,0.1)'
             }}
           >
-            <h3 className="text-white text-2xl mb-8" style={{ fontFamily: 'Poppins, sans-serif', fontWeight: '700' }}>
+            <h3 className="text-white mb-6 md:mb-8" style={{ 
+              fontFamily: 'Poppins, sans-serif', 
+              fontWeight: '700',
+              fontSize: 'clamp(18px, 3vw, 24px)'
+            }}>
               Deepfake Detection Engine (Librosa + Deep Learning)
             </h3>
 
             {/* AI Waveform Visualization */}
-            <div className="mb-8 bg-black/40 rounded-2xl p-8 flex items-center justify-center" style={{ height: '140px' }}>
+            <div className="mb-6 md:mb-8 bg-black/40 rounded-2xl p-4 md:p-8 flex items-center justify-center" style={{ 
+              height: 'clamp(100px, 15vh, 140px)' 
+            }}>
               <WaveformAnimation />
             </div>
 
             {/* Processing Steps */}
-            <div className="grid grid-cols-5 gap-4 mb-8">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 md:gap-4 mb-6 md:mb-8">
               <ProcessingStep title="Secure Capture" delay={1.5} />
               <ProcessingStep title="Signal Processing" delay={2.5} />
               <ProcessingStep title="Feature Extraction" delay={3.5} />
@@ -172,10 +198,17 @@ export function BackendDashboard({ demoStep, onStartDemo, onReset }: BackendDash
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 6.5 }}
-              className="bg-red-500/20 border-2 border-red-400 rounded-2xl p-6 text-center"
+              className="bg-red-500/20 border-2 border-red-400 rounded-2xl p-4 md:p-6 text-center"
             >
-              <Brain className="w-10 h-10 text-red-400 mx-auto mb-3" />
-              <p className="text-white text-xl" style={{ fontFamily: 'Poppins, sans-serif', fontWeight: '600' }}>
+              <Brain className="text-red-400 mx-auto mb-2 md:mb-3" style={{
+                width: 'clamp(32px, 5vw, 40px)',
+                height: 'clamp(32px, 5vw, 40px)'
+              }} />
+              <p className="text-white" style={{ 
+                fontFamily: 'Poppins, sans-serif', 
+                fontWeight: '600',
+                fontSize: 'clamp(16px, 2.8vw, 20px)'
+              }}>
                 Synthetic Probability = 84% (High Risk)
               </p>
             </motion.div>
@@ -190,7 +223,7 @@ export function BackendDashboard({ demoStep, onStartDemo, onReset }: BackendDash
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 7.5 }}
-            className="rounded-3xl p-8 text-center shadow-2xl"
+            className="rounded-3xl p-4 md:p-8 text-center shadow-2xl"
             style={{
               background: 'linear-gradient(135deg, rgba(239, 68, 68, 0.3) 0%, rgba(220, 38, 38, 0.3) 100%)',
               backdropFilter: 'blur(10px)',
@@ -201,11 +234,15 @@ export function BackendDashboard({ demoStep, onStartDemo, onReset }: BackendDash
               animate={{ scale: [1, 1.1, 1] }}
               transition={{ duration: 1, repeat: Infinity }}
             >
-              <h3 className="text-white text-3xl mb-3" style={{ fontFamily: 'Poppins, sans-serif', fontWeight: '700' }}>
+              <h3 className="text-white mb-2 md:mb-3" style={{ 
+                fontFamily: 'Poppins, sans-serif', 
+                fontWeight: '700',
+                fontSize: 'clamp(20px, 3.5vw, 30px)'
+              }}>
                 🚨 Call Disconnected — AI Voice Fraud Detected
               </h3>
             </motion.div>
-            <p className="text-red-200 text-lg">Secured by Telstra Network and CAMARA APIs</p>
+            <p className="text-red-200" style={{ fontSize: 'clamp(14px, 2.5vw, 18px)' }}>Secured by Telstra Network and CAMARA APIs</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -220,13 +257,13 @@ export function BackendDashboard({ demoStep, onStartDemo, onReset }: BackendDash
             className="text-center"
           >
             <motion.p
-              className="text-2xl"
               style={{
                 fontFamily: 'Poppins, sans-serif',
                 fontWeight: '600',
                 background: 'linear-gradient(90deg, #742C9F, #00C8D7)',
                 WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent'
+                WebkitTextFillColor: 'transparent',
+                fontSize: 'clamp(16px, 3vw, 24px)'
               }}
               animate={{ opacity: [0.7, 1, 0.7] }}
               transition={{ duration: 2, repeat: Infinity }}
@@ -292,19 +329,26 @@ function CAMARACard({ title, status, icon, color, delay, active }: CAMARACardPro
         duration: 0.4,
         boxShadow: { duration: 2, repeat: Infinity, delay: delay + 0.5 }
       }}
-      className="rounded-xl p-5 text-center"
+      className="rounded-xl p-3 md:p-5 text-center"
       style={{
         background: colorScheme.bg,
         border: `2px solid ${colorScheme.border}`
       }}
     >
-      <div className="flex items-center justify-center mb-3" style={{ color: colorScheme.text }}>
+      <div className="flex items-center justify-center mb-2 md:mb-3" style={{ color: colorScheme.text }}>
         {icon}
       </div>
-      <p className="text-white text-sm mb-2" style={{ fontFamily: 'Inter, sans-serif' }}>
+      <p className="text-white mb-1 md:mb-2" style={{ 
+        fontFamily: 'Inter, sans-serif',
+        fontSize: 'clamp(12px, 2vw, 14px)'
+      }}>
         {title}
       </p>
-      <p className="text-sm" style={{ color: colorScheme.text, fontWeight: '600' }}>
+      <p style={{ 
+        color: colorScheme.text, 
+        fontWeight: '600',
+        fontSize: 'clamp(11px, 1.8vw, 14px)'
+      }}>
         {status}
       </p>
     </motion.div>
@@ -317,16 +361,27 @@ function ProcessingStep({ title, delay }: { title: string; delay: number }) {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay }}
-      className="bg-cyan-500/20 border-2 border-cyan-400/50 rounded-xl p-4 text-center"
+      className="bg-cyan-500/20 border-2 border-cyan-400/50 rounded-xl p-3 md:p-4 text-center"
     >
       <motion.div
-        className="w-10 h-10 mx-auto mb-3 bg-cyan-400 rounded-full flex items-center justify-center"
+        className="mx-auto mb-2 md:mb-3 bg-cyan-400 rounded-full flex items-center justify-center"
+        style={{
+          width: 'clamp(32px, 5vw, 40px)',
+          height: 'clamp(32px, 5vw, 40px)'
+        }}
         animate={{ scale: [1, 1.2, 1] }}
         transition={{ delay: delay + 0.5, duration: 0.5 }}
       >
-        <CheckCircle className="w-6 h-6 text-white" />
+        <CheckCircle className="text-white" style={{
+          width: 'clamp(20px, 3.5vw, 24px)',
+          height: 'clamp(20px, 3.5vw, 24px)'
+        }} />
       </motion.div>
-      <p className="text-cyan-300 text-sm" style={{ fontFamily: 'Inter, sans-serif', fontWeight: '500' }}>
+      <p className="text-cyan-300" style={{ 
+        fontFamily: 'Inter, sans-serif', 
+        fontWeight: '500',
+        fontSize: 'clamp(11px, 1.8vw, 14px)'
+      }}>
         {title}
       </p>
     </motion.div>
